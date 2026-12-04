@@ -28,6 +28,24 @@ module Jekyll
     def render(context)
       article_id = context[@article_id.strip]
       scholar_id = context[@scholar_id.strip]
+
+      # First, check cached citations in _data/citations.yml
+      site = context.registers[:site]
+      if site && site.data && site.data['citations'] && site.data['citations']['papers']
+        papers = site.data['citations']['papers']
+        full_key = "#{scholar_id}:#{article_id}"
+        cached = papers[full_key] || papers[article_id]
+        if cached.nil?
+          matched = papers.find { |k, _| k.to_s.include?(article_id.to_s) }
+          cached = matched[1] if matched
+        end
+        if cached && !cached['citations'].nil?
+          count = Helpers.number_to_human(cached['citations'].to_i, :format => '%n%u', :precision => 2, :units => { :thousand => 'K', :million => 'M', :billion => 'B' })
+          GoogleScholarCitationsTag::Citations[article_id] = count
+          return "#{count}"
+        end
+      end
+
       article_url = "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=#{scholar_id}&citation_for_view=#{scholar_id}:#{article_id}"
 
       begin
@@ -73,7 +91,7 @@ module Jekyll
         citation_count = "N/A"
 
         # Print the error message including the exception class and message
-        puts "Error fetching citation count for #{article_id} in #{article_url}: #{e.class} - #{e.message}"
+        puts "Error fetching citation count for #{article_id}: #{e.class} - #{e.message}"
       end
 
       GoogleScholarCitationsTag::Citations[article_id] = citation_count

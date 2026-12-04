@@ -17,7 +17,7 @@ social: true # includes social icons at the bottom of the page
 
 Hello!👋
 
-I received my M.S. and Ph.D. on Electrical and Computer Engineering from [Worcester Polytechnic Institute (WPI)](https://wpi.edu/), where I was a member of the [Vernam Lab](https://vernamlab.org/) under the supervision of [Prof. Berk Sunar](https://sunar.org/). I earned my B.S. on Electrical and Electronics Engineering from [Orta Doğu Teknik Üniversitesi (ODTÜ)](https://www.metu.edu.tr/en).
+I received my M.S. and Ph.D. in Electrical and Computer Engineering from [Worcester Polytechnic Institute (WPI)](https://wpi.edu/), where I was a member of the [Vernam Lab](https://vernamlab.org/). I earned my B.S. in Electrical and Electronics Engineering from [Orta Doğu Teknik Üniversitesi (ODTÜ)](https://www.metu.edu.tr/en).
 
 My research interests include:
 
@@ -27,4 +27,3 @@ My research interests include:
 * Automated detection and patching of microarchitectural vulnerabilities using AI
 
 Outside of research, I enjoy practicing [Aikido](https://en.wikipedia.org/wiki/Aikido), scuba diving, sailing, and tango.
-
