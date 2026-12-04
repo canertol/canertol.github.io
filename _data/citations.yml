@@ -1,0 +1,43 @@
+metadata:
+  last_updated: '2026-12-04'
+papers:
+  8RW20C8AAAAJ:0EnyYjriUFMC:
+    citations: 13
+    title: 'Mayhem: Targeted Corruption of Register and Stack Variables'
+    year: '2023'
+  8RW20C8AAAAJ:4TOpqqG69KYC:
+    citations: 2
+    title: 'FAULT+PROBE: A Generic Rowhammer-based Bit Recovery Attack'
+    year: '2024'
+  8RW20C8AAAAJ:9ZlFYXVOiuMC:
+    citations: 5
+    title: 'μRL: Discovering Transient Execution Vulnerabilities Using Reinforcement Learning'
+    year: '2025'
+  8RW20C8AAAAJ:9yKSN-GCB0IC:
+    citations: 38
+    title: 'FastSpec: Scalable Generation and Detection of Spectre Gadgets Using Neural Embeddings'
+    year: '2020'
+  8RW20C8AAAAJ:MXK_kJrjxJIC:
+    citations: 19
+    title: 'ZeroLeak: Automated Side-Channel Patching in Source Code Using LLMs'
+    year: '2023'
+  8RW20C8AAAAJ:Se3iqnhoufwC:
+    citations: 60
+    title: 'Jolt: Recovering TLS Signing Keys via Rowhammer Faults'
+    year: '2022'
+  8RW20C8AAAAJ:WF5omc3nYNoC:
+    citations: 87
+    title: "Don't Knock! Rowhammer at the Backdoor of DNN Models"
+    year: '2021'
+  8RW20C8AAAAJ:Y0pCki6q_DkC:
+    citations: 7
+    title: 'Gimme That Model!: A Trusted ML Model Trading Protocol'
+    year: '2020'
+  8RW20C8AAAAJ:_kc_bZDykSQC:
+    citations: 13
+    title: 'LeapFrog: The Rowhammer Instruction Skip Attack'
+    year: '2024'
+  8RW20C8AAAAJ:u5HHmVD_uO8C:
+    citations: 50
+    title: 'Undermining User Privacy on Mobile Devices using AI'
+    year: '2019'
