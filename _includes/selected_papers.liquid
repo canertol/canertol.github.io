@@ -1,4 +1,4 @@
-<div id="selected-papers-carousel" class="papers-carousel" role="region" aria-roledescription="carousel" aria-label="Selected papers" tabindex="0">
+<div id="selected-papers-carousel" class="papers-carousel" role="region" aria-roledescription="carousel" aria-label="Selected papers">
   <div class="papers-carousel-viewport publications">
     {% bibliography --group_by none --query @*[selected=true]* %}
   </div>
@@ -29,8 +29,7 @@
   }
 
   .papers-carousel:focus {
-    outline: 2px solid var(--global-theme-color);
-    outline-offset: 2px;
+    outline: none;
   }
 
   .papers-carousel-viewport {
@@ -126,6 +125,15 @@
     color: var(--global-theme-color);
   }
 
+  .papers-carousel-btn:focus {
+    outline: none;
+  }
+
+  .papers-carousel-btn:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 2px;
+  }
+
   .papers-carousel-toggle {
     font-size: 0.65rem;
     letter-spacing: -1px;
@@ -153,6 +161,15 @@
     background: var(--global-divider-color);
     cursor: pointer;
     transition: width 0.25s ease, background-color 0.25s ease;
+  }
+
+  .papers-carousel-dot:focus {
+    outline: none;
+  }
+
+  .papers-carousel-dot:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 2px;
   }
 
   .papers-carousel-dot.is-active {

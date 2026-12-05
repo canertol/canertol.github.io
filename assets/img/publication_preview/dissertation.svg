@@ -7,19 +7,27 @@
   </defs>
   <rect width="320" height="220" rx="12" fill="url(#bg)"/>
   <text x="160" y="30" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="14" font-weight="700">PhD Dissertation · WPI 2024</text>
-  <rect x="20" y="50" width="86" height="82" rx="8" fill="#1e293b" stroke="#f87171" stroke-width="1.5"/>
+  <rect x="20" y="50" width="86" height="82" rx="8" fill="#1e293b" stroke="#f87171" stroke-width="1.5">
+    <animate attributeName="stroke-opacity" values="1;0.4;0.4;1" dur="3.6s" repeatCount="indefinite"/>
+  </rect>
   <text x="63" y="76" text-anchor="middle" fill="#fecaca" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700">Attacks</text>
   <text x="63" y="96" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="8.5">Rowhammer</text>
   <text x="63" y="111" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="8.5">Side-Channel</text>
-  <rect x="117" y="50" width="86" height="82" rx="8" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5"/>
+  <rect x="117" y="50" width="86" height="82" rx="8" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5">
+    <animate attributeName="stroke-opacity" values="0.4;1;0.4;0.4" dur="3.6s" repeatCount="indefinite"/>
+  </rect>
   <text x="160" y="76" text-anchor="middle" fill="#bfdbfe" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700">Detection</text>
   <text x="160" y="96" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="8.5">FastSpec</text>
   <text x="160" y="111" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="8.5">RL Fuzzing</text>
-  <rect x="214" y="50" width="86" height="82" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+  <rect x="214" y="50" width="86" height="82" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="1.5">
+    <animate attributeName="stroke-opacity" values="0.4;0.4;1;0.4" dur="3.6s" repeatCount="indefinite"/>
+  </rect>
   <text x="257" y="76" text-anchor="middle" fill="#a7f3d0" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700">Mitigation</text>
   <text x="257" y="96" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="8.5">ZeroLeak</text>
   <text x="257" y="111" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="8.5">LLM Patch</text>
-  <rect x="24" y="150" width="272" height="46" rx="8" fill="#0f172a" stroke="#facc15" stroke-width="1.2"/>
+  <rect x="24" y="150" width="272" height="46" rx="8" fill="#0f172a" stroke="#facc15" stroke-width="1.2">
+    <animate attributeName="stroke-opacity" values="0.45;1;0.45" dur="3.6s" repeatCount="indefinite"/>
+  </rect>
   <text x="160" y="170" text-anchor="middle" fill="#fef08a" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700">AI-Assisted Microarchitectural Security</text>
   <text x="160" y="186" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="8.5">Worcester Polytechnic Institute</text>
 </svg>

@@ -14,17 +14,27 @@
   <text x="81" y="68" text-anchor="middle" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Victim Stack</text>
   <rect x="34" y="78" width="94" height="24" rx="4" fill="#334155"/>
   <text x="81" y="94" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="9">Local Vars</text>
-  <rect x="34" y="108" width="94" height="32" rx="4" fill="#0284c7"/>
+  <rect x="34" y="108" width="94" height="32" rx="4" fill="#0284c7">
+    <animate attributeName="fill" values="#0284c7;#38bdf8;#0284c7" dur="2.6s" repeatCount="indefinite"/>
+  </rect>
   <text x="81" y="122" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9" font-weight="700">Saved PC (Ret)</text>
   <text x="81" y="135" text-anchor="middle" fill="#bae6fd" font-family="monospace" font-size="8.5">Bit Flip ↑</text>
   <rect x="34" y="148" width="94" height="24" rx="4" fill="#334155"/>
   <text x="81" y="164" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="9">Caller Frame</text>
   <rect x="172" y="54" width="124" height="28" rx="6" fill="#334155"/>
   <text x="234" y="72" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="9.5">call verify_mac()</text>
-  <rect x="172" y="96" width="124" height="32" rx="6" fill="#7f1d1d" stroke="#f87171" stroke-dasharray="4 2"/>
+  <rect x="172" y="96" width="124" height="32" rx="6" fill="#7f1d1d" stroke="#f87171" stroke-dasharray="4 2">
+    <animate attributeName="opacity" values="0.9;0.35;0.9" dur="2.6s" repeatCount="indefinite"/>
+  </rect>
   <text x="234" y="116" text-anchor="middle" fill="#fca5a5" font-family="monospace" font-size="9.5">if (!valid) abort</text>
-  <rect x="172" y="144" width="124" height="32" rx="6" fill="#065f46" stroke="#34d399" stroke-width="1.5"/>
+  <rect x="172" y="144" width="124" height="32" rx="6" fill="#065f46" stroke="#34d399" stroke-width="1.5">
+    <animate attributeName="fill" values="#065f46;#059669;#065f46" dur="2.6s" begin="1.1s" repeatCount="indefinite"/>
+  </rect>
   <text x="234" y="164" text-anchor="middle" fill="#a7f3d0" font-family="monospace" font-size="9.5">return SUCCESS</text>
-  <path d="M 128 124 C 154 124, 152 160, 168 160" fill="none" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#arr)"/>
+  <path id="leapPath" d="M 128 124 C 154 124, 152 160, 168 160" fill="none" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#arr)"/>
+  <circle r="4" fill="#e0f2fe">
+    <animateMotion dur="2.6s" repeatCount="indefinite" path="M 128 124 C 154 124, 152 160, 168 160"/>
+    <animate attributeName="opacity" values="0;1;1;0" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
   <text x="234" y="196" text-anchor="middle" fill="#7dd3fc" font-family="monospace" font-size="9">Control-Flow Bypass</text>
 </svg>
