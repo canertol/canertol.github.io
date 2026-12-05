@@ -10,20 +10,31 @@
   </defs>
   <rect width="320" height="220" rx="12" fill="url(#bg)"/>
   <text x="160" y="28" text-anchor="middle" fill="#d1fae5" font-family="system-ui, sans-serif" font-size="14" font-weight="700">ZeroLeak: LLM Patching Loop</text>
-  <rect x="22" y="52" width="110" height="44" rx="7" fill="#1e293b" stroke="#f87171" stroke-width="1.5"/>
+  <rect x="22" y="52" width="110" height="44" rx="7" fill="#1e293b" stroke="#f87171" stroke-width="1.5">
+    <animate attributeName="stroke-opacity" values="1;0.45;0.45;1" dur="3.6s" repeatCount="indefinite"/>
+  </rect>
   <text x="77" y="71" text-anchor="middle" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700">Leaky Source</text>
   <text x="77" y="86" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="8.5">if (secret) ...</text>
-  <rect x="188" y="52" width="110" height="44" rx="7" fill="#1e293b" stroke="#34d399" stroke-width="1.6"/>
+  <rect x="188" y="52" width="110" height="44" rx="7" fill="#1e293b" stroke="#34d399" stroke-width="1.6">
+    <animate attributeName="stroke-opacity" values="0.45;1;0.45;0.45" dur="3.6s" repeatCount="indefinite"/>
+  </rect>
   <text x="243" y="71" text-anchor="middle" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700">LLM Patcher</text>
   <text x="243" y="86" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="8.5">Zero-Shot Prompt</text>
-  <rect x="188" y="128" width="110" height="44" rx="7" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="188" y="128" width="110" height="44" rx="7" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5">
+    <animate attributeName="stroke-opacity" values="0.45;0.45;1;0.45" dur="3.6s" repeatCount="indefinite"/>
+  </rect>
   <text x="243" y="147" text-anchor="middle" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700">Microwalk</text>
   <text x="243" y="162" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="8.5">Leakage + Tests</text>
-  <rect x="22" y="128" width="110" height="44" rx="7" fill="#065f46" stroke="#34d399" stroke-width="1.8"/>
+  <rect x="22" y="128" width="110" height="44" rx="7" fill="#065f46" stroke="#34d399" stroke-width="1.8">
+    <animate attributeName="fill" values="#065f46;#065f46;#065f46;#10b981;#065f46" dur="3.6s" repeatCount="indefinite"/>
+  </rect>
   <text x="77" y="147" text-anchor="middle" fill="#ecfdf5" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700">Constant-Time</text>
   <text x="77" y="162" text-anchor="middle" fill="#a7f3d0" font-family="monospace" font-size="8.5">Verified Patch ✓</text>
   <path d="M 132 74 L 184 74" stroke="#34d399" stroke-width="2" marker-end="url(#arr)"/>
   <path d="M 243 96 L 243 124" stroke="#34d399" stroke-width="2" marker-end="url(#arr)"/>
   <path d="M 188 150 L 136 150" stroke="#34d399" stroke-width="2" marker-end="url(#arr)"/>
+  <circle r="3.5" fill="#a7f3d0">
+    <animateMotion dur="3.6s" repeatCount="indefinite" path="M 132 74 L 188 74 M 243 96 L 243 128 M 188 150 L 132 150"/>
+  </circle>
   <text x="160" y="200" text-anchor="middle" fill="#a7f3d0" font-family="monospace" font-size="9.5">Cents per Patch · ESORICS 2024</text>
 </svg>
