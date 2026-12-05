@@ -1,3 +1,341 @@
-<div class="publications">
-  {% bibliography --group_by none --query @*[selected=true]* %}
+<div id="selected-papers-carousel" class="papers-carousel" role="region" aria-roledescription="carousel" aria-label="Selected papers" tabindex="0">
+  <div class="papers-carousel-viewport publications">
+    {% bibliography --group_by none --query @*[selected=true]* %}
+  </div>
+  <div class="papers-carousel-progress" aria-hidden="true">
+    <div class="papers-carousel-progress-bar"></div>
+  </div>
+  <div class="papers-carousel-controls">
+    <div class="papers-carousel-nav">
+      <button type="button" class="papers-carousel-btn papers-carousel-prev" aria-label="Previous paper">&#8249;</button>
+      <button type="button" class="papers-carousel-btn papers-carousel-toggle" aria-label="Pause slideshow" title="Pause slideshow">&#10074;&#10074;</button>
+      <button type="button" class="papers-carousel-btn papers-carousel-next" aria-label="Next paper">&#8250;</button>
+      <span class="papers-carousel-counter" aria-live="polite">1 / 1</span>
+    </div>
+    <div class="papers-carousel-dots" role="tablist" aria-label="Choose a paper"></div>
+    <a class="papers-carousel-all" href="{{ '/publications/' | relative_url }}">All papers &rarr;</a>
+  </div>
 </div>
+
+<style>
+  .papers-carousel {
+    position: relative;
+    background: var(--global-card-bg-color);
+    border: 1px solid var(--global-divider-color);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  }
+
+  .papers-carousel:focus {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 2px;
+  }
+
+  .papers-carousel-viewport {
+    overflow: hidden;
+    width: 100%;
+    margin-top: 0 !important;
+  }
+
+  .papers-carousel-viewport ol.bibliography {
+    display: flex !important;
+    flex-wrap: nowrap;
+    list-style: none;
+    padding: 0 !important;
+    margin: 0 !important;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .papers-carousel-viewport ol.bibliography > li {
+    flex: 0 0 100%;
+    min-width: 100%;
+    max-width: 100%;
+    margin: 0 !important;
+    padding: 1.25rem 1.35rem 1rem;
+    box-sizing: border-box;
+  }
+
+  .papers-carousel-viewport ol.bibliography > li .row {
+    align-items: flex-start;
+  }
+
+  @media (min-width: 576px) {
+    .papers-carousel-viewport ol.bibliography > li .col-sm-2.abbr {
+      flex: 0 0 24%;
+      max-width: 24%;
+    }
+    .papers-carousel-viewport ol.bibliography > li .col-sm-8 {
+      flex: 0 0 76%;
+      max-width: 76%;
+    }
+  }
+
+  .papers-carousel-progress {
+    height: 3px;
+    width: 100%;
+    background: var(--global-divider-color);
+    overflow: hidden;
+  }
+
+  .papers-carousel-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--global-theme-color);
+    transform-origin: left center;
+  }
+
+  .papers-carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.6rem 1.1rem;
+    border-top: 1px solid var(--global-divider-color);
+    flex-wrap: wrap;
+  }
+
+  .papers-carousel-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .papers-carousel-btn {
+    appearance: none;
+    background: transparent;
+    color: var(--global-text-color);
+    border: 1px solid var(--global-divider-color);
+    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .papers-carousel-btn:hover {
+    border-color: var(--global-theme-color);
+    color: var(--global-theme-color);
+  }
+
+  .papers-carousel-toggle {
+    font-size: 0.65rem;
+    letter-spacing: -1px;
+  }
+
+  .papers-carousel-counter {
+    font-size: 0.8rem;
+    color: var(--global-text-color-light);
+    margin-left: 0.35rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .papers-carousel-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .papers-carousel-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    background: var(--global-divider-color);
+    cursor: pointer;
+    transition: width 0.25s ease, background-color 0.25s ease;
+  }
+
+  .papers-carousel-dot.is-active {
+    width: 22px;
+    background: var(--global-theme-color);
+  }
+
+  .papers-carousel-all {
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+</style>
+
+<script>
+  (function () {
+    const root = document.getElementById("selected-papers-carousel");
+    if (!root) return;
+
+    // Update the section heading right above the carousel to "selected papers"
+    const heading = root.previousElementSibling;
+    if (heading && heading.tagName === "H2") {
+      const link = heading.querySelector("a");
+      if (link) {
+        link.textContent = "selected papers";
+      } else {
+        heading.textContent = "selected papers";
+      }
+    }
+
+    const track = root.querySelector("ol.bibliography");
+    if (!track) return;
+    const slides = Array.from(track.children);
+    const total = slides.length;
+    if (total === 0) return;
+
+    const prevBtn = root.querySelector(".papers-carousel-prev");
+    const nextBtn = root.querySelector(".papers-carousel-next");
+    const toggleBtn = root.querySelector(".papers-carousel-toggle");
+    const counterEl = root.querySelector(".papers-carousel-counter");
+    const dotsEl = root.querySelector(".papers-carousel-dots");
+    const progressBar = root.querySelector(".papers-carousel-progress-bar");
+
+    const INTERVAL_MS = 6000;
+    let current = 0;
+    let isManuallyPaused = false;
+    let isHovered = false;
+    let timerId = null;
+
+    const dots = slides.map((_, idx) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "papers-carousel-dot" + (idx === 0 ? " is-active" : "");
+      dot.setAttribute("role", "tab");
+      dot.setAttribute("aria-label", "Show paper " + (idx + 1));
+      dot.setAttribute("aria-selected", idx === 0 ? "true" : "false");
+      dot.addEventListener("click", () => goTo(idx));
+      dotsEl.appendChild(dot);
+      return dot;
+    });
+
+    function hasOpenDrawer() {
+      const activeSlide = slides[current];
+      return Boolean(activeSlide && activeSlide.querySelector(".abstract.open, .bibtex.open, .award.open"));
+    }
+
+    function resetProgress(animate) {
+      if (!progressBar) return;
+      progressBar.style.transition = "none";
+      progressBar.style.width = "0%";
+      void progressBar.offsetWidth;
+      if (animate) {
+        progressBar.style.transition = "width " + INTERVAL_MS + "ms linear";
+        progressBar.style.width = "100%";
+      }
+    }
+
+    function stopTimer() {
+      if (timerId) {
+        clearTimeout(timerId);
+        timerId = null;
+      }
+      if (progressBar) {
+        const computed = getComputedStyle(progressBar).width;
+        progressBar.style.transition = "none";
+        progressBar.style.width = computed;
+      }
+    }
+
+    function scheduleNext() {
+      if (timerId) clearTimeout(timerId);
+      if (total <= 1 || isManuallyPaused || isHovered || hasOpenDrawer()) {
+        resetProgress(false);
+        return;
+      }
+      resetProgress(true);
+      timerId = setTimeout(() => {
+        goTo((current + 1) % total);
+      }, INTERVAL_MS);
+    }
+
+    function goTo(index) {
+      current = ((index % total) + total) % total;
+      track.style.transform = "translateX(-" + current * 100 + "%)";
+      if (counterEl) {
+        counterEl.textContent = current + 1 + " / " + total;
+      }
+      dots.forEach((dot, idx) => {
+        const active = idx === current;
+        dot.classList.toggle("is-active", active);
+        dot.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      scheduleNext();
+    }
+
+    if (prevBtn) prevBtn.addEventListener("click", () => goTo(current - 1));
+    if (nextBtn) nextBtn.addEventListener("click", () => goTo(current + 1));
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        isManuallyPaused = !isManuallyPaused;
+        toggleBtn.innerHTML = isManuallyPaused ? "&#9654;" : "&#10074;&#10074;";
+        toggleBtn.setAttribute("aria-label", isManuallyPaused ? "Resume slideshow" : "Pause slideshow");
+        toggleBtn.setAttribute("title", isManuallyPaused ? "Resume slideshow" : "Pause slideshow");
+        if (isManuallyPaused) {
+          stopTimer();
+        } else {
+          scheduleNext();
+        }
+      });
+    }
+
+    root.addEventListener("mouseenter", () => {
+      isHovered = true;
+      stopTimer();
+    });
+
+    root.addEventListener("mouseleave", () => {
+      isHovered = false;
+      scheduleNext();
+    });
+
+    root.addEventListener("click", (event) => {
+      if (event.target.closest("a.abstract, a.bibtex, a.award")) {
+        setTimeout(() => {
+          if (hasOpenDrawer()) {
+            stopTimer();
+          } else {
+            scheduleNext();
+          }
+        }, 50);
+      }
+    });
+
+    root.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        goTo(current - 1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        goTo(current + 1);
+      }
+    });
+
+    let touchStartX = 0;
+    root.addEventListener(
+      "touchstart",
+      (event) => {
+        touchStartX = event.changedTouches[0].clientX;
+      },
+      { passive: true }
+    );
+    root.addEventListener(
+      "touchend",
+      (event) => {
+        const deltaX = event.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(deltaX) > 45) {
+          goTo(deltaX < 0 ? current + 1 : current - 1);
+        }
+      },
+      { passive: true }
+    );
+
+    goTo(0);
+  })();
+</script>
