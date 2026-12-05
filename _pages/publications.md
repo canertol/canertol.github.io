@@ -1,8 +1,8 @@
 ---
 layout: page
 permalink: /publications/
-title: publications
-description: Peer-reviewed publications, preprints, and PhD dissertation in microarchitectural security, hardware fault injection, and AI-assisted vulnerability discovery and patching.
+title: papers
+description: Peer-reviewed papers, preprints, and PhD dissertation in microarchitectural security, hardware fault injection, and AI-assisted vulnerability discovery and patching.
 nav: true
 nav_order: 2
 ---
