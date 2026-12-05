@@ -10,20 +10,29 @@
   </defs>
   <rect width="320" height="220" rx="12" fill="url(#bg)"/>
   <text x="160" y="28" text-anchor="middle" fill="#dbeafe" font-family="system-ui, sans-serif" font-size="14" font-weight="700">FastSpec: Spectre Detection</text>
-  <rect x="18" y="56" width="84" height="62" rx="8" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5"/>
+  <rect x="18" y="56" width="84" height="62" rx="8" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5">
+    <animate attributeName="stroke-opacity" values="1;0.45;0.45;1" dur="3s" repeatCount="indefinite"/>
+  </rect>
   <text x="60" y="79" text-anchor="middle" fill="#93c5fd" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700">Fuzzing</text>
   <text x="60" y="96" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="9">1M+ Spectre</text>
   <text x="60" y="109" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="8.5">v1 Gadgets</text>
   <path d="M 102 87 L 118 87" stroke="#60a5fa" stroke-width="2" marker-end="url(#arr)"/>
-  <rect x="122" y="56" width="76" height="62" rx="8" fill="#1e293b" stroke="#818cf8" stroke-width="1.5"/>
+  <rect x="122" y="56" width="76" height="62" rx="8" fill="#1e293b" stroke="#818cf8" stroke-width="1.5">
+    <animate attributeName="stroke-opacity" values="0.45;1;0.45;0.45" dur="3s" repeatCount="indefinite"/>
+  </rect>
   <text x="160" y="79" text-anchor="middle" fill="#c7d2fe" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700">SpectreGAN</text>
   <text x="160" y="96" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="9">Masked GAN</text>
   <text x="160" y="109" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="8.5">ASM Synth</text>
   <path d="M 198 87 L 214 87" stroke="#60a5fa" stroke-width="2" marker-end="url(#arr)"/>
-  <rect x="218" y="56" width="84" height="62" rx="8" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.6"/>
+  <rect x="218" y="56" width="84" height="62" rx="8" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.6">
+    <animate attributeName="fill" values="#1e3a8a;#1e3a8a;#2563eb;#1e3a8a" dur="3s" repeatCount="indefinite"/>
+  </rect>
   <text x="260" y="79" text-anchor="middle" fill="#eff6ff" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700">BERT</text>
   <text x="260" y="96" text-anchor="middle" fill="#bfdbfe" font-family="monospace" font-size="9">Embeddings</text>
   <text x="260" y="109" text-anchor="middle" fill="#93c5fd" font-family="monospace" font-size="8.5">Classifier</text>
+  <circle r="3.5" fill="#93c5fd">
+    <animateMotion dur="3s" repeatCount="indefinite" path="M 102 87 L 216 87"/>
+  </circle>
   <rect x="24" y="142" width="272" height="54" rx="8" fill="#0f172a" stroke="#3b82f6" stroke-width="1.2"/>
   <text x="160" y="163" text-anchor="middle" fill="#dbeafe" font-family="monospace" font-size="10" font-weight="700">Scalable Binary Analysis</text>
   <text x="160" y="182" text-anchor="middle" fill="#93c5fd" font-family="monospace" font-size="9">OpenSSL · Phoronix · EuroS&amp;P 2021</text>

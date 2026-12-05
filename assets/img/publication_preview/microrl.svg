@@ -13,21 +13,39 @@
   </defs>
   <rect width="320" height="220" rx="12" fill="url(#bg)"/>
   <text x="160" y="28" text-anchor="middle" fill="#e0e7ff" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">μRL: RL-Guided Fuzzing</text>
-  <rect x="22" y="54" width="112" height="68" rx="8" fill="#1e293b" stroke="#818cf8" stroke-width="1.8"/>
+  <rect x="22" y="54" width="112" height="68" rx="8" fill="#1e293b" stroke="#818cf8" stroke-width="1.8">
+    <animate attributeName="stroke-opacity" values="0.5;1;0.5" dur="2.6s" repeatCount="indefinite"/>
+  </rect>
   <text x="78" y="80" text-anchor="middle" fill="#c7d2fe" font-family="system-ui, sans-serif" font-size="12" font-weight="700">RL Agent</text>
   <text x="78" y="98" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="9.5">Policy π(a|s)</text>
   <text x="78" y="112" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="9">x86 Seq Gen</text>
-  <rect x="186" y="54" width="112" height="68" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="1.8"/>
+  <rect x="186" y="54" width="112" height="68" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="1.8">
+    <animate attributeName="stroke-opacity" values="0.5;1;0.5" dur="2.6s" begin="1.3s" repeatCount="indefinite"/>
+  </rect>
   <text x="242" y="80" text-anchor="middle" fill="#a7f3d0" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Target CPU</text>
   <text x="242" y="98" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="9.5">Speculative Pipe</text>
   <text x="242" y="112" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="9">Cache / Perf Cnt</text>
   <path d="M 134 76 L 182 76" stroke="#818cf8" stroke-width="2" marker-end="url(#arr)"/>
+  <circle r="3.5" fill="#c7d2fe">
+    <animateMotion dur="2.6s" repeatCount="indefinite" path="M 136 76 L 180 76" keyPoints="0;1;1" keyTimes="0;0.45;1"/>
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.08;0.4;0.48;1" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
   <text x="160" y="68" text-anchor="middle" fill="#a5b4fc" font-family="monospace" font-size="8.5">Action</text>
   <path d="M 186 102 L 138 102" stroke="#34d399" stroke-width="2" marker-end="url(#arr2)"/>
+  <circle r="3.5" fill="#6ee7b7">
+    <animateMotion dur="2.6s" repeatCount="indefinite" path="M 184 102 L 140 102" keyPoints="0;0;1" keyTimes="0;0.5;1"/>
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.5;0.58;0.92;1" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
   <text x="160" y="116" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="8.5">Reward</text>
   <rect x="34" y="146" width="252" height="52" rx="8" fill="#0f172a" stroke="#475569" stroke-width="1.2"/>
   <text x="160" y="166" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="10">Transient Execution Leakage Discovered</text>
-  <rect x="52" y="176" width="60" height="12" rx="3" fill="#4f46e5"/>
-  <rect x="118" y="176" width="76" height="12" rx="3" fill="#7c3aed"/>
-  <rect x="200" y="176" width="68" height="12" rx="3" fill="#10b981"/>
+  <rect x="52" y="176" width="60" height="12" rx="3" fill="#4f46e5">
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" begin="0s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="118" y="176" width="76" height="12" rx="3" fill="#7c3aed">
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" begin="0.8s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="200" y="176" width="68" height="12" rx="3" fill="#10b981">
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" begin="1.6s" repeatCount="indefinite"/>
+  </rect>
 </svg>
