@@ -9,9 +9,9 @@ ninja.data = [{
     handler: () => {
       window.location.href = "/";
     },
-  },{id: "nav-publications",
-          title: "publications",
-          description: "Peer-reviewed publications, preprints, and PhD dissertation in microarchitectural security, hardware fault injection, and AI-assisted vulnerability discovery and patching.",
+  },{id: "nav-papers",
+          title: "papers",
+          description: "Peer-reviewed papers, preprints, and PhD dissertation in microarchitectural security, hardware fault injection, and AI-assisted vulnerability discovery and patching.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/publications/";
