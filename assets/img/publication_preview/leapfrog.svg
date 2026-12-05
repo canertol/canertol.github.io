@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#0c4a6e"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="320" height="220" rx="12" fill="url(#bg)"/>
+  <text x="160" y="28" text-anchor="middle" fill="#e0f2fe" font-family="system-ui, sans-serif" font-size="14" font-weight="700">LeapFrog: Instruction Skip</text>
+  <rect x="24" y="48" width="114" height="148" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="81" y="68" text-anchor="middle" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Victim Stack</text>
+  <rect x="34" y="78" width="94" height="24" rx="4" fill="#334155"/>
+  <text x="81" y="94" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="9">Local Vars</text>
+  <rect x="34" y="108" width="94" height="32" rx="4" fill="#0284c7"/>
+  <text x="81" y="122" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9" font-weight="700">Saved PC (Ret)</text>
+  <text x="81" y="135" text-anchor="middle" fill="#bae6fd" font-family="monospace" font-size="8.5">Bit Flip ↑</text>
+  <rect x="34" y="148" width="94" height="24" rx="4" fill="#334155"/>
+  <text x="81" y="164" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="9">Caller Frame</text>
+  <rect x="172" y="54" width="124" height="28" rx="6" fill="#334155"/>
+  <text x="234" y="72" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="9.5">call verify_mac()</text>
+  <rect x="172" y="96" width="124" height="32" rx="6" fill="#7f1d1d" stroke="#f87171" stroke-dasharray="4 2"/>
+  <text x="234" y="116" text-anchor="middle" fill="#fca5a5" font-family="monospace" font-size="9.5">if (!valid) abort</text>
+  <rect x="172" y="144" width="124" height="32" rx="6" fill="#065f46" stroke="#34d399" stroke-width="1.5"/>
+  <text x="234" y="164" text-anchor="middle" fill="#a7f3d0" font-family="monospace" font-size="9.5">return SUCCESS</text>
+  <path d="M 128 124 C 154 124, 152 160, 168 160" fill="none" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#arr)"/>
+  <text x="234" y="196" text-anchor="middle" fill="#7dd3fc" font-family="monospace" font-size="9">Control-Flow Bypass</text>
+</svg>
