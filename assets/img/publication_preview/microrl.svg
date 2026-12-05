@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#818cf8"/>
+    </marker>
+    <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+  </defs>
+  <rect width="320" height="220" rx="12" fill="url(#bg)"/>
+  <text x="160" y="28" text-anchor="middle" fill="#e0e7ff" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">μRL: RL-Guided Fuzzing</text>
+  <rect x="22" y="54" width="112" height="68" rx="8" fill="#1e293b" stroke="#818cf8" stroke-width="1.8"/>
+  <text x="78" y="80" text-anchor="middle" fill="#c7d2fe" font-family="system-ui, sans-serif" font-size="12" font-weight="700">RL Agent</text>
+  <text x="78" y="98" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="9.5">Policy π(a|s)</text>
+  <text x="78" y="112" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="9">x86 Seq Gen</text>
+  <rect x="186" y="54" width="112" height="68" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="1.8"/>
+  <text x="242" y="80" text-anchor="middle" fill="#a7f3d0" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Target CPU</text>
+  <text x="242" y="98" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="9.5">Speculative Pipe</text>
+  <text x="242" y="112" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="9">Cache / Perf Cnt</text>
+  <path d="M 134 76 L 182 76" stroke="#818cf8" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="160" y="68" text-anchor="middle" fill="#a5b4fc" font-family="monospace" font-size="8.5">Action</text>
+  <path d="M 186 102 L 138 102" stroke="#34d399" stroke-width="2" marker-end="url(#arr2)"/>
+  <text x="160" y="116" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="8.5">Reward</text>
+  <rect x="34" y="146" width="252" height="52" rx="8" fill="#0f172a" stroke="#475569" stroke-width="1.2"/>
+  <text x="160" y="166" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="10">Transient Execution Leakage Discovered</text>
+  <rect x="52" y="176" width="60" height="12" rx="3" fill="#4f46e5"/>
+  <rect x="118" y="176" width="76" height="12" rx="3" fill="#7c3aed"/>
+  <rect x="200" y="176" width="68" height="12" rx="3" fill="#10b981"/>
+</svg>
