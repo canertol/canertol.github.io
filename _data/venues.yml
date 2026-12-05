@@ -1,9 +1,31 @@
-"AJP":
-  url: https://aapt.scitation.org/journal/ajp
-  color: "#00369f"
+"IEEE S&P":
+  url: https://www.ieee-security.org/TC/SP-Index.html
+  color: "#b91c1c"
 
-"PhysRev":
-  url: https://journals.aps.org/
+"EuroS&P":
+  url: https://www.ieee-security.org/TC/EuroSP-Index.html
+  color: "#1d4ed8"
 
-"Vision":
-  color: "#009f36"
+"ESORICS":
+  url: https://esorics.org/
+  color: "#047857"
+
+"AsiaCCS":
+  url: https://asiaccs.org/
+  color: "#b45309"
+
+"DSN":
+  url: https://dsn.org/
+  color: "#6d28d9"
+
+"Springer":
+  url: https://link.springer.com/book/10.1007/978-3-030-77287-1
+  color: "#0f766e"
+
+"arXiv":
+  url: https://arxiv.org/
+  color: "#991b1b"
+
+"PhD Thesis":
+  url: https://www.wpi.edu/
+  color: "#475569"
